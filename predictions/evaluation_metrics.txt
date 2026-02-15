@@ -1,0 +1,17 @@
+EVALUATION RESULTS (ENSEMBLE: UNet++ + SAM2-LARGE)
+==================================================
+Mean IoU:          0.4001
+==================================================
+
+Per-Class IoU:
+----------------------------------------
+  Background          : N/A
+  Trees               : 0.4535
+  Lush Bushes         : 0.0072
+  Dry Grass           : 0.5211
+  Dry Bushes          : 0.4429
+  Ground Clutter      : 0.0000
+  Logs                : 0.0000
+  Rocks               : 0.0553
+  Landscape           : 0.7503
+  Sky                 : 0.9855
