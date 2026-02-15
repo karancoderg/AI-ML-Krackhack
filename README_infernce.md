@@ -20,10 +20,21 @@ pip install segmentation-models-pytorch timm
 pip install git+https://github.com/facebookresearch/segment-anything-2.git
 ```
 
-**Required Files:**
-- Trained model checkpoints in `checkpoints/` folder:
-  - `best_model.pth` (UNet++ model)
-  - `best_sam2_h100.pth` (SAM2 model)
+**Trained Model Checkpoints:**
+
+The script will **automatically download** the trained model checkpoints (`best_model.pth` and `best_sam2_h100.pth`) into the `checkpoints/` folder on first run. No manual setup needed!
+
+> [!NOTE]
+> If the automatic download fails (e.g., due to network issues or Google Drive rate limits), you can **manually download** the checkpoints from:
+> 
+> 👉 **[Download Checkpoints from Google Drive](https://drive.google.com/drive/folders/1ac8pvmmEKza1YeqZw1Nz8r2kOYtwOFy1?usp=sharing)**
+> 
+> After downloading, place the files in the `checkpoints/` folder:
+> ```
+> checkpoints/
+> ├── best_model.pth          # UNet++ (EfficientNet-B4)
+> └── best_sam2_h100.pth      # SAM2-Large
+> ```
 
 ## 🚀 Quick Start
 
@@ -97,32 +108,32 @@ python inference.py \
 
 ### Input Options (choose one)
 
-| Argument | Description |
-|----------|-------------|
-| `--image_dir` | Directory containing images to segment |
-| `--image_path` | Path to a single image file |
+| Argument       | Description                            |
+| -------------- | -------------------------------------- |
+| `--image_dir`  | Directory containing images to segment |
+| `--image_path` | Path to a single image file            |
 
 ### Output Options
 
-| Argument | Default | Description |
-|----------|---------|-------------|
-| `--output_dir` | `./inference_output` | Directory to save results |
-| `--save_overlay` | Off | Save semi-transparent overlay on original image |
+| Argument         | Default              | Description                                     |
+| ---------------- | -------------------- | ----------------------------------------------- |
+| `--output_dir`   | `./inference_output` | Directory to save results                       |
+| `--save_overlay` | Off                  | Save semi-transparent overlay on original image |
 
 ### Model Options
 
-| Argument | Default | Description |
-|----------|---------|-------------|
-| `--model` | `ensemble` | Model to use: `ensemble`, `unetpp`, or `sam2` |
-| `--unetpp_path` | `checkpoints/best_model.pth` | Path to UNet++ checkpoint |
-| `--sam2_path` | `checkpoints/best_sam2_h100.pth` | Path to SAM2 checkpoint |
-| `--w1` | `0.50` | Weight for UNet++ in ensemble (0.0-1.0) |
-| `--no_tta` | Off | Disable Test-Time Augmentation (faster) |
+| Argument        | Default                          | Description                                   |
+| --------------- | -------------------------------- | --------------------------------------------- |
+| `--model`       | `ensemble`                       | Model to use: `ensemble`, `unetpp`, or `sam2` |
+| `--unetpp_path` | `checkpoints/best_model.pth`     | Path to UNet++ checkpoint                     |
+| `--sam2_path`   | `checkpoints/best_sam2_h100.pth` | Path to SAM2 checkpoint                       |
+| `--w1`          | `0.50`                           | Weight for UNet++ in ensemble (0.0-1.0)       |
+| `--no_tta`      | Off                              | Disable Test-Time Augmentation (faster)       |
 
 ### Evaluation Options
 
-| Argument | Description |
-|----------|-------------|
+| Argument     | Description                                    |
+| ------------ | ---------------------------------------------- |
 | `--mask_dir` | Directory of ground-truth masks for evaluation |
 
 ## 📂 Output Structure
@@ -176,18 +187,18 @@ inference_output/
 
 The model predicts 10 terrain classes:
 
-| ID | Class Name | Color |
-|----|------------|-------|
-| 0 | Background | Black |
-| 1 | Trees | Forest Green |
-| 2 | Lush Bushes | Bright Green |
-| 3 | Dry Grass | Tan |
-| 4 | Dry Bushes | Brown |
-| 5 | Ground Clutter | Olive |
-| 6 | Logs | Dark Brown |
-| 7 | Rocks | Gray |
-| 8 | Landscape | Sienna |
-| 9 | Sky | Sky Blue |
+| ID  | Class Name     | Color        |
+| --- | -------------- | ------------ |
+| 0   | Background     | Black        |
+| 1   | Trees          | Forest Green |
+| 2   | Lush Bushes    | Bright Green |
+| 3   | Dry Grass      | Tan          |
+| 4   | Dry Bushes     | Brown        |
+| 5   | Ground Clutter | Olive        |
+| 6   | Logs           | Dark Brown   |
+| 7   | Rocks          | Gray         |
+| 8   | Landscape      | Sienna       |
+| 9   | Sky            | Sky Blue     |
 
 ## 📊 Performance Tips
 

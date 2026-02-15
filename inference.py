@@ -72,6 +72,27 @@ def download_sam2_checkpoint(model_cfg):
             os.system(f'wget -q --show-progress {url}')
     return checkpoint_path
 
+def download_checkpoints(checkpoint_dir):
+    """Download trained model checkpoints from Google Drive if not present."""
+    os.makedirs(checkpoint_dir, exist_ok=True)
+    unetpp_path = os.path.join(checkpoint_dir, 'best_model.pth')
+    sam2_path = os.path.join(checkpoint_dir, 'best_sam2_h100.pth')
+
+    if os.path.exists(unetpp_path) and os.path.exists(sam2_path):
+        print("✅ Trained model checkpoints already exist")
+        return
+
+    try:
+        import gdown
+    except ImportError:
+        os.system('pip install gdown')
+        import gdown
+
+    folder_url = 'https://drive.google.com/drive/folders/1ac8pvmmEKza1YeqZw1Nz8r2kOYtwOFy1?usp=sharing'
+    print("📥 Downloading trained model checkpoints from Google Drive...")
+    gdown.download_folder(folder_url, output=checkpoint_dir, quiet=False)
+    print("✅ Checkpoints downloaded!")
+
 # ============================================================================
 # Constants
 # ============================================================================
@@ -451,6 +472,10 @@ Examples:
     print(f"  Output      : {args.output_dir}")
     print("=" * 60)
 
+    # ── Download checkpoints if needed ─────────────────────────────────
+    checkpoint_dir = os.path.dirname(args.unetpp_path)
+    download_checkpoints(checkpoint_dir)
+
     # ── Load model(s) ────────────────────────────────────────────────────
     use_unetpp = args.model in ('ensemble', 'unetpp')
     use_sam2 = args.model in ('ensemble', 'sam2')
@@ -461,6 +486,7 @@ Examples:
         print("\n🏗️  Loading UNet++ (EfficientNet-B4)...")
         if not os.path.exists(args.unetpp_path):
             print(f"   ❌ Checkpoint not found: {args.unetpp_path}")
+            print("   Please ensure the checkpoint was downloaded correctly.")
             sys.exit(1)
         model_unetpp = load_unetpp(args.unetpp_path, device)
 
@@ -468,6 +494,7 @@ Examples:
         print("\n🏗️  Loading SAM2-Large...")
         if not os.path.exists(args.sam2_path):
             print(f"   ❌ Checkpoint not found: {args.sam2_path}")
+            print("   Please ensure the checkpoint was downloaded correctly.")
             sys.exit(1)
         model_sam2 = load_sam2(args.sam2_path, device)
 

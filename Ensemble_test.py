@@ -93,6 +93,27 @@ def download_sam2_checkpoint(model_cfg):
             os.system(f'wget -q --show-progress {url}')
     return checkpoint_path
 
+def download_checkpoints(checkpoint_dir):
+    """Download trained model checkpoints from Google Drive if not present."""
+    os.makedirs(checkpoint_dir, exist_ok=True)
+    unetpp_path = os.path.join(checkpoint_dir, 'best_model.pth')
+    sam2_path = os.path.join(checkpoint_dir, 'best_sam2_h100.pth')
+
+    if os.path.exists(unetpp_path) and os.path.exists(sam2_path):
+        print("✅ Trained model checkpoints already exist")
+        return
+
+    try:
+        import gdown
+    except ImportError:
+        os.system('pip install gdown')
+        import gdown
+
+    folder_url = 'https://drive.google.com/drive/folders/1ac8pvmmEKza1YeqZw1Nz8r2kOYtwOFy1?usp=sharing'
+    print("📥 Downloading trained model checkpoints from Google Drive...")
+    gdown.download_folder(folder_url, output=checkpoint_dir, quiet=False)
+    print("✅ Checkpoints downloaded!")
+
 # ============================================================================
 # Reproducibility
 # ============================================================================
@@ -372,6 +393,10 @@ def main():
     parser.add_argument('--w1', type=float, default=0.50,
                         help='Weight for UNet++ model (w2 = 1 - w1)')
     args = parser.parse_args()
+
+    # Download trained checkpoints if not present
+    checkpoint_dir = os.path.dirname(args.unetpp_path)
+    download_checkpoints(checkpoint_dir)
 
     if not os.path.exists(args.data_dir):
         download_test_dataset(args.data_dir)

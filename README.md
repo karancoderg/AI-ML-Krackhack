@@ -6,18 +6,18 @@ A semantic segmentation project for off-road terrain classification using an ens
 
 This repository contains training and testing pipelines for semantic segmentation of off-road terrain images into 10 distinct classes:
 
-| Class ID | Class Name | Description |
-|----------|------------|-------------|
-| 0 | Background | General background |
-| 1 | Trees | Tree vegetation |
-| 2 | Lush Bushes | Dense green bushes |
-| 3 | Dry Grass | Dried grass areas |
-| 4 | Dry Bushes | Dried bush vegetation |
-| 5 | Ground Clutter | Small debris and clutter |
-| 6 | Logs | Fallen logs and wood |
-| 7 | Rocks | Rocky surfaces |
-| 8 | Landscape | General terrain |
-| 9 | Sky | Sky regions |
+| Class ID | Class Name     | Description              |
+| -------- | -------------- | ------------------------ |
+| 0        | Background     | General background       |
+| 1        | Trees          | Tree vegetation          |
+| 2        | Lush Bushes    | Dense green bushes       |
+| 3        | Dry Grass      | Dried grass areas        |
+| 4        | Dry Bushes     | Dried bush vegetation    |
+| 5        | Ground Clutter | Small debris and clutter |
+| 6        | Logs           | Fallen logs and wood     |
+| 7        | Rocks          | Rocky surfaces           |
+| 8        | Landscape      | General terrain          |
+| 9        | Sky            | Sky regions              |
 
 ## 🏆 Performance
 
@@ -25,17 +25,17 @@ This repository contains training and testing pipelines for semantic segmentatio
 - **Mean IoU: 0.4001**
 
 ### Per-Class IoU:
-| Class | IoU Score |
-|-------|-----------|
-| Trees | 0.4535 |
-| Lush Bushes | 0.0072 |
-| Dry Grass | 0.5211 |
-| Dry Bushes | 0.4429 |
-| Ground Clutter | 0.0000 |
-| Logs | 0.0000 |
-| Rocks | 0.0553 |
-| Landscape | 0.7503 |
-| Sky | 0.9855 |
+| Class          | IoU Score |
+| -------------- | --------- |
+| Trees          | 0.4535    |
+| Lush Bushes    | 0.0072    |
+| Dry Grass      | 0.5211    |
+| Dry Bushes     | 0.4429    |
+| Ground Clutter | 0.0000    |
+| Logs           | 0.0000    |
+| Rocks          | 0.0553    |
+| Landscape      | 0.7503    |
+| Sky            | 0.9855    |
 
 ## 🏗️ Architecture
 
@@ -211,7 +211,7 @@ The script generates:
 
 ## 🔧 Model Checkpoints
 
-**Important:** Trained model weights are stored in the `checkpoints/` folder:
+The testing and inference scripts will **automatically download** the trained model checkpoints on first run. No manual setup needed!
 
 ```
 checkpoints/
@@ -221,7 +221,12 @@ checkpoints/
 └── training_history.json   # Training logs
 ```
 
-These checkpoints are required for ensemble testing. Ensure both models are trained before running `Ensemble_test.py`.
+> [!NOTE]
+> If the automatic download fails (e.g., network issues or Google Drive rate limits), manually download the checkpoints from:
+>
+> 👉 **[Download Checkpoints from Google Drive](https://drive.google.com/drive/folders/1ac8pvmmEKza1YeqZw1Nz8r2kOYtwOFy1?usp=sharing)**
+>
+> Place the downloaded files (`best_model.pth` and `best_sam2_h100.pth`) into the `checkpoints/` folder.
 
 ## 📈 Training Configuration
 
